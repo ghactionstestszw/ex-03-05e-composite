@@ -1,0 +1,7 @@
+name: 'Inner'
+description: 'Nested composite action'
+runs:
+  using: composite
+  steps:
+    - run: echo inner
+      shell: bash

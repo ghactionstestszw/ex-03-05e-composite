@@ -17,7 +17,6 @@ runs:
   using: "composite"  # this makes it a composite action
   steps:              # steps like in a workflow, but no jobs: the action runs inside the caller's job
     - name: Set Greeting
-      timeout-minutes: 1
       run: echo "Hello $INPUT_WHO_TO_GREET."
       shell: bash
       env:
@@ -42,3 +41,12 @@ runs:
       if: inputs.verbose == 'true'
       run: env | sort
       shell: bash
+
+    - name: Call inner
+      uses: ghactionstestszw/ex-03-05e-composite/my-composite-action/inner@main
+
+    - name: Secret length
+      run: echo "len=${#S}"
+      shell: bash
+      env:
+        S: ${{ secrets.DEMO_SECRET }}
