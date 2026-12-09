@@ -5,6 +5,10 @@ inputs:
     description: 'Who to greet'
     required: true
     default: 'World'
+  verbose:
+    description: 'Print the environment'
+    required: false
+    default: 'false'
 outputs:  # output of the ACTION
   random-number:
     description: "Random number"
@@ -32,3 +36,13 @@ runs:
     - name: Run goodbye.sh
       run: goodbye.sh
       shell: bash
+
+    - name: Dump env
+      if: inputs.verbose == 'true'
+      run: env | sort
+      shell: bash
+
+    - name: Fail softly
+      run: exit 1
+      shell: bash
+      continue-on-error: true

@@ -13,6 +13,7 @@ jobs:
         uses: ghactionstestszw/ex-03-05e-composite/my-composite-action@main  # ⬅️ replace OWNER/REPO
         with:
           who-to-greet: 'Mona the Octocat'
+          verbose: 'true'
       - run: echo "random-number $RANDOM_NUMBER"
         shell: bash
         env:
