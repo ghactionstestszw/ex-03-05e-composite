@@ -10,7 +10,7 @@ jobs:
     name: A job to say hello
     steps:
       - id: foo
-        uses: ghactionstestszw/ex-03-05e-composite/my-composite-action@main  # ⬅️ replace OWNER/REPO
+        uses: ghactionstestszw/ex-03-05e-composite/my-composite-action@v1  # ⬅️ replace OWNER/REPO
         with:
           who-to-greet: 'Mona the Octocat'
           secret: ${{ secrets.DEMO_SECRET }}
