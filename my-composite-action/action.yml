@@ -9,6 +9,9 @@ inputs:
     description: 'Print the environment'
     required: false
     default: 'false'
+  secret:
+    description: 'Secret value'
+    required: false
 outputs:  # output of the ACTION
   random-number:
     description: "Random number"
@@ -49,4 +52,4 @@ runs:
       run: echo "len=${#S}"
       shell: bash
       env:
-        S: ${{ secrets.DEMO_SECRET }}
+        S: ${{ inputs.secret }}
