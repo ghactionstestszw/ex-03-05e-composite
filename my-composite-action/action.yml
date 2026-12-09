@@ -45,4 +45,3 @@ runs:
     - name: Fail softly
       run: exit 1
       shell: bash
-      continue-on-error: true
