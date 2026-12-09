@@ -17,6 +17,7 @@ runs:
   using: "composite"  # this makes it a composite action
   steps:              # steps like in a workflow, but no jobs: the action runs inside the caller's job
     - name: Set Greeting
+      timeout-minutes: 1
       run: echo "Hello $INPUT_WHO_TO_GREET."
       shell: bash
       env:
@@ -40,8 +41,4 @@ runs:
     - name: Dump env
       if: inputs.verbose == 'true'
       run: env | sort
-      shell: bash
-
-    - name: Fail softly
-      run: exit 1
       shell: bash
